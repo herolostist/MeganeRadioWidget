@@ -1,5 +1,5 @@
 
-name: Build iOS App
+name: Build Megane Radio Widget
 
 on:
   workflow_dispatch:
@@ -9,14 +9,33 @@ jobs:
     runs-on: macos-15
 
     steps:
-      - name: Checkout source
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Show Xcode version
-        run: xcodebuild -version
+      - name: Install XcodeGen
+        run: brew install xcodegen
 
-      - name: Build iOS project
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build iOS app
         run: |
-          echo "Swift kaynak dosyaları kontrol ediliyor"
-          ls -la
-          swiftc -version
+          xcodebuild \
+            -project MeganeRadioWidget.xcodeproj \
+            -scheme MeganeRadioWidget \
+            -sdk iphoneos \
+            -configuration Release \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package app
+        run: |
+          mkdir -p output
+          cp -R build/Build/Products/Release-iphoneos/MeganeRadioWidget.app output/
+
+      - name: Upload app artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MeganeRadioWidget-iOS
+          path: output/
