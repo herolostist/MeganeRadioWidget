@@ -1,0 +1,22 @@
+
+name: Build iOS App
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Build iOS project
+        run: |
+          echo "Swift kaynak dosyaları kontrol ediliyor"
+          ls -la
+          swiftc -version
