@@ -1,0 +1,20 @@
+
+name: MeganeRadioWidget
+options:
+  bundleIdPrefix: com.herolost
+  deploymentTarget:
+    iOS: "17.0"
+
+targets:
+  MeganeRadioWidget:
+    type: application
+    platform: iOS
+    sources:
+      - MeganeRadioWidgetApp.swift
+      - StationSettingsView.swift
+      - MeganeRadioWidget.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.herolost.MeganeRadioWidget
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
