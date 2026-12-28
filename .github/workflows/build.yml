@@ -26,6 +26,7 @@ jobs:
             -sdk iphoneos \
             -configuration Release \
             -derivedDataPath build \
+            GENERATE_INFOPLIST_FILE=YES \
             CODE_SIGNING_ALLOWED=NO \
             build
 
