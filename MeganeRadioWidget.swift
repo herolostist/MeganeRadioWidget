@@ -57,7 +57,6 @@ struct MeganeRadioWidgetView: View {
     }
 }
 
-@main
 struct MeganeRadioWidget: Widget {
     let kind = "MeganeRadioWidget"
 
